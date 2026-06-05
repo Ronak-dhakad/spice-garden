@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice Garden Pro</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+/* ══════════════════════════════════════
+   SPICE GARDEN PRO — STYLESHEET
+   File: spice_garden_pro.css
+   Link this in your HTML <head>
+══════════════════════════════════════ */
+
+/* ── Reset ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f0f0f0;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  max-width: 430px;
+  width: 100%;
+  background: #fff;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── Header ── */
+.header {
+  background: #C0392B;
+  color: #fff;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+}
+.header h1   { font-size: 16px; font-weight: 700; letter-spacing: .3px; }
+.header small { font-size: 11px; opacity: .8; display: block; }
+
+.bell-wrap   { position: relative; }
+.bell-wrap i { font-size: 22px; }
+
+#order-badge {
+  position: absolute;
+  top: -5px; right: -6px;
+  background: #fff;
+  color: #C0392B;
+  border-radius: 99px;
+  font-size: 10px;
+  padding: 1px 5px;
+  font-weight: 700;
+  display: none;
+}
+
+/* ── Bottom Nav ── */
+.nav {
+  display: flex;
+  border-top: 1px solid #e0e0e0;
+  background: #fff;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
+  z-index: 9;
+  overflow-x: auto;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  flex: 0 0 auto;
+  min-width: 70px;
+  padding: 8px 4px 6px;
+  font-size: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.nav-btn i      { font-size: 19px; }
+.nav-btn.active { color: #C0392B; }
+
+/* ── Content Tabs ── */
+.content        { padding: 14px; padding-bottom: 82px; display: none; }
+.content.active { display: block; }
+
+/* ── Section Titles ── */
+.sec-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sub-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  margin: 14px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+/* ── Buttons ── */
+.add-btn {
+  background: #C0392B;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.icon-btn {
+  background: transparent;
+  border: 1px solid #e0e0e0;
+  border-radius: 7px;
+  padding: 5px 8px;
+  cursor: pointer;
+  color: #666;
+  font-size: 14px;
+  margin-left: 4px;
+}
+.icon-btn.danger  { color: #E24B4A; }
+.icon-btn.success { color: #27AE60; }
+
+.full-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.btn-red     { background: #C0392B; color: #fff; }
+.btn-green   { background: #27AE60; color: #fff; }
+.btn-outline { background: #fff; color: #C0392B; border: 1.5px solid #C0392B; }
+
+/* ── Stats Grid ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 13px 10px;
+  text-align: center;
+  border: 1px solid #eee;
+}
+.stat-num   { font-size: 22px; font-weight: 700; color: #1a1a1a; }
+.stat-label { font-size: 11px; color: #888; margin-top: 2px; }
+
+/* ── Generic Card ── */
+.card {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.card-title { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+.card-sub   { font-size: 12px; color: #777; margin-bottom: 6px; }
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+/* ── Badges ── */
+.badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.badge-pending   { background: #FFF3CD; color: #856404; }
+.badge-preparing { background: #D0E8FB; color: #0C4A7A; }
+.badge-ready     { background: #D4EDDA; color: #155724; }
+.badge-delivered { background: #e8e8e8; color: #555; }
+.badge-confirmed { background: #D4EDDA; color: #155724; }
+.badge-cancelled { background: #FDECEA; color: #8B0000; }
+.badge-available { background: #D4EDDA; color: #155724; }
+.badge-occupied  { background: #FFF3CD; color: #856404; }
+.badge-reserved  { background: #D0E8FB; color: #0C4A7A; }
+.badge-low { background: #FDECEA; color: #8B0000; }
+.badge-ok  { background: #D4EDDA; color: #155724; }
+
+/* ── Category Filter ── */
+.cat-filter {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.cat-tag {
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  background: #f5f5f5;
+  color: #555;
+}
+.cat-tag.active { background: #C0392B; color: #fff; border-color: #C0392B; }
+
+/* ── Menu Card ── */
+.menu-card {
+  background: #fafafa;
+  border-radius: 10px;
+  padding: 11px;
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #eee;
+}
+.menu-card .info  { flex: 1; }
+.menu-card .mname { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+.menu-card .mcat  { font-size: 11px; color: #999; margin-top: 1px; }
+.menu-card .mprice { font-size: 15px; font-weight: 700; color: #C0392B; margin-right: 8px; }
+
+/* ── Status Button ── */
+.status-btn {
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  background: #f5f5f5;
+  color: #444;
+}
+.status-btn:hover { background: #C0392B; color: #fff; border-color: #C0392B; }
+
+/* ── Modal ── */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+}
+.modal-bg.open { display: flex; }
+
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  width: 90%;
+  max-width: 370px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #1a1a1a; }
+
+.form-group              { margin-bottom: 11px; }
+.form-group label        { font-size: 12px; color: #666; display: block; margin-bottom: 3px; font-weight: 600; }
+.form-group input,
+.form-group select,
+.form-group textarea     { width: 100%; padding: 9px 11px; font-size: 13px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #1a1a1a; font-family: inherit; }
+.form-group textarea     { resize: vertical; min-height: 70px; }
+.form-row                { display: flex; gap: 8px; }
+.form-row .form-group    { flex: 1; }
+
+.modal-actions         { display: flex; gap: 8px; margin-top: 14px; }
+.modal-actions button  { flex: 1; padding: 10px; border-radius: 9px; font-size: 13px; cursor: pointer; border: 1px solid #ddd; font-weight: 600; }
+.btn-primary           { background: #C0392B; color: #fff; border-color: #C0392B !important; }
+.btn-secondary         { background: transparent; color: #666; }
+
+/* ── Order Item Picker ── */
+.order-item-picker {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  padding: 6px;
+}
+.picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.picker-row:last-child { border-bottom: none; }
+.picker-name  { font-size: 13px; color: #1a1a1a; font-weight: 500; }
+.picker-price { font-size: 11px; color: #999; }
+
+.qty-ctrl { display: flex; align-items: center; gap: 6px; }
+.qty-btn  {
+  background: #f0f0f0;
+  border: none;
+  border-radius: 6px;
+  width: 26px; height: 26px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #333;
+}
+.qty-num { font-size: 13px; min-width: 16px; text-align: center; font-weight: 600; }
+
+/* ── Table Grid ── */
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.table-cell {
+  border-radius: 10px;
+  padding: 14px 8px;
+  text-align: center;
+  border: 1.5px solid #eee;
+  cursor: pointer;
+  transition: all .15s;
+}
+.table-cell:hover    { border-color: #C0392B; }
+.table-cell .tnum   { font-size: 18px; font-weight: 700; color: #1a1a1a; }
+.table-cell .tcap   { font-size: 11px; color: #999; margin-top: 2px; }
+.table-cell.available { background: #F0FFF4; border-color: #A8D5B5; }
+.table-cell.occupied  { background: #FFFBEA; border-color: #F5C842; }
+.table-cell.reserved  { background: #EAF3FB; border-color: #90C4E8; }
+
+/* ── Staff Card ── */
+.staff-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  margin-bottom: 9px;
+  background: #fafafa;
+}
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.staff-info { flex: 1; }
+.staff-name { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+.staff-role { font-size: 12px; color: #888; margin-top: 1px; }
+
+/* ── Inventory ── */
+.inv-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  margin-bottom: 9px;
+  background: #fafafa;
+}
+.inv-info .iname { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+.inv-info .iunit { font-size: 12px; color: #888; margin-top: 1px; }
+.inv-qty         { text-align: right; }
+.inv-qty .iqty   { font-size: 18px; font-weight: 700; }
+.inv-qty .istat  { font-size: 11px; margin-top: 2px; }
+.low-stock .iqty { color: #E24B4A; }
+.ok-stock  .iqty { color: #27AE60; }
+
+/* ── Progress Bar ── */
+.prog-bar  { height: 6px; background: #eee; border-radius: 99px; margin-top: 6px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 99px; transition: width .3s; }
+
+/* ── Star Rating ── */
+.stars { display: flex; gap: 3px; }
+.star  { font-size: 20px; cursor: pointer; color: #ddd; transition: color .1s; }
+.star.active { color: #F39C12; }
+
+/* ── Bill ── */
+.bill-section {
+  border: 1px dashed #ddd;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fafafa;
+}
+.bill-row       { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; color: #444; }
+.bill-row.total { font-weight: 700; font-size: 15px; color: #1a1a1a; border-top: 1px solid #ddd; margin-top: 6px; padding-top: 8px; }
+.bill-row.tax   { color: #888; font-size: 12px; }
+
+/* ── Chart Box ── */
+.chart-box            { background: #fafafa; border: 1px solid #eee; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+.chart-box canvas     { max-height: 200px; }
+
+/* ── Empty State ── */
+.no-items { text-align: center; color: #bbb; font-size: 13px; padding: 28px 0; }
+
+/* ── Print Area ── */
+#print-area { display: none; }
+
+/* ── Login Screen ── */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 28px;
+  max-width: 430px;
+  margin: 0 auto;
+}
+#login-screen.hidden { display: none; }
+
+.login-logo {
+  width: 72px; height: 72px;
+  background: #C0392B;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.login-logo i   { font-size: 36px; color: #fff; }
+.login-title    { font-size: 22px; font-weight: 800; color: #1a1a1a; margin-bottom: 4px; }
+.login-sub      { font-size: 13px; color: #888; margin-bottom: 32px; }
+
+.login-field          { width: 100%; margin-bottom: 14px; }
+.login-field label    { font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 5px; }
+.login-field input    { width: 100%; padding: 12px 14px; font-size: 14px; border: 1.5px solid #e0e0e0; border-radius: 10px; background: #fafafa; color: #1a1a1a; outline: none; transition: border .2s; }
+.login-field input:focus { border-color: #C0392B; }
+
+.login-field .pw-wrap           { position: relative; }
+.login-field .pw-wrap input     { padding-right: 42px; }
+.login-field .pw-toggle         { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #aaa; font-size: 18px; }
+
+#login-error {
+  color: #C0392B;
+  font-size: 12px;
+  margin-bottom: 10px;
+  min-height: 18px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.login-btn          { width: 100%; padding: 13px; background: #C0392B; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 14px; }
+.login-btn:hover    { background: #a93226; }
+
+.login-roles    { width: 100%; margin-top: 6px; }
+.login-roles p  { font-size: 11px; color: #aaa; text-align: center; margin-bottom: 10px; }
+
+.role-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.role-chip  { padding: 6px 14px; border-radius: 99px; font-size: 12px; cursor: pointer; border: 1.5px solid #eee; background: #f9f9f9; color: #555; font-weight: 600; transition: all .15s; }
+.role-chip:hover { border-color: #C0392B; color: #C0392B; }
+
+.login-footer { font-size: 11px; color: #ccc; margin-top: 28px; }
+
+/* ── User Badge (header) ── */
+.user-badge  { display: flex; align-items: center; gap: 8px; }
+.user-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}
+.logout-btn       { background: rgba(255,255,255,.2); border: none; color: #fff; border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer; font-weight: 600; }
+.logout-btn:hover { background: rgba(255,255,255,.35); }
+
+/* ── Print Media ── */
+@media print {
+  body *                     { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area                { display: block !important; position: fixed; top: 0; left: 0; width: 100%; padding: 20px; }
+}
+
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<!-- ══ LOGIN SCREEN ══ -->
+<div id="login-screen">
+  <div class="login-logo"><i class="ti ti-building-store"></i></div>
+  <div class="login-title">Spice Garden Pro</div>
+  <div class="login-sub">Sign in to manage your restaurant</div>
+
+  <div class="login-field">
+    <label>Username</label>
+    <input id="login-user" type="text" placeholder="Enter username" autocomplete="username" />
+  </div>
+  <div class="login-field">
+    <label>Password</label>
+    <div class="pw-wrap">
+      <input id="login-pass" type="password" placeholder="Enter password" autocomplete="current-password" />
+      <button class="pw-toggle" onclick="togglePw()" id="pw-toggle-btn"><i class="ti ti-eye" id="pw-icon"></i></button>
+    </div>
+  </div>
+
+  <div id="login-error"></div>
+  <button class="login-btn" onclick="doLogin()"><i class="ti ti-login"></i> Sign In</button>
+
+  <div class="login-roles">
+    <p>Quick fill — tap a role to try:</p>
+    <div class="role-chips">
+      <span class="role-chip" onclick="quickFill('admin','admin123')">👑 Admin</span>
+      <span class="role-chip" onclick="quickFill('manager','mgr456')">🧑‍💼 Manager</span>
+      <span class="role-chip" onclick="quickFill('waiter','waiter789')">🧑‍🍳 Waiter</span>
+    </div>
+  </div>
+  <div class="login-footer">🔒 Secure login · Spice Garden Pro v2.0</div>
+</div>
+
+<div class="app" id="main-app" style="display:none">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1><i class="ti ti-building-store"></i> Spice Garden Pro</h1>
+      <small id="header-role-label">Restaurant Management</small>
+    </div>
+    <div class="user-badge">
+      <div class="user-avatar" id="user-avatar" title="Logged in user">A</div>
+      <button class="logout-btn" onclick="doLogout()"><i class="ti ti-logout"></i> Logout</button>
+    </div>
+  </div>
+
+  <!-- ═══ TAB: DASHBOARD ═══ -->
+  <div class="content active" id="tab-dashboard">
+    <div class="stats-grid" id="stats-grid"></div>
+    <div class="sub-title">Quick actions</div>
+    <button class="full-btn btn-red" onclick="showTab('orders');openNewOrder()"><i class="ti ti-plus"></i> New Order</button>
+    <button class="full-btn btn-outline" onclick="showTab('tables')"><i class="ti ti-armchair"></i> View Tables</button>
+    <div class="sub-title">Recent orders</div>
+    <div id="recent-orders"></div>
+  </div>
+
+  <!-- ═══ TAB: MENU ═══ -->
+  <div class="content" id="tab-menu">
+    <div class="sec-title">Menu Items
+      <button class="add-btn" onclick="openAddItem()"><i class="ti ti-plus"></i> Add</button>
+    </div>
+    <div class="cat-filter" id="cat-filter"></div>
+    <div id="menu-list"></div>
+  </div>
+
+  <!-- ═══ TAB: ORDERS ═══ -->
+  <div class="content" id="tab-orders">
+    <button class="full-btn btn-red" onclick="openNewOrder()"><i class="ti ti-plus"></i> New Order</button>
+    <div id="orders-list"></div>
+  </div>
+
+  <!-- ═══ TAB: TABLES ═══ -->
+  <div class="content" id="tab-tables">
+    <div class="sec-title">Table Status
+      <button class="add-btn" onclick="openBooking()"><i class="ti ti-calendar-plus"></i> Reserve</button>
+    </div>
+    <div class="table-grid" id="table-grid"></div>
+    <div class="sub-title">Reservations</div>
+    <div id="reservations-list"></div>
+  </div>
+
+  <!-- ═══ TAB: BILLING ═══ -->
+  <div class="content" id="tab-billing">
+    <div class="sec-title">Generate Bill</div>
+    <div class="form-group">
+      <label>Select Order</label>
+      <select id="bill-order-select" onchange="renderBill()">
+        <option value="">-- Choose an order --</option>
+      </select>
+    </div>
+    <div id="bill-preview"></div>
+  </div>
+
+  <!-- ═══ TAB: STAFF ═══ -->
+  <div class="content" id="tab-staff">
+    <div class="sec-title">Staff
+      <button class="add-btn" onclick="openAddStaff()"><i class="ti ti-plus"></i> Add</button>
+    </div>
+    <div id="staff-list"></div>
+  </div>
+
+  <!-- ═══ TAB: INVENTORY ═══ -->
+  <div class="content" id="tab-inventory">
+    <div class="sec-title">Inventory
+      <button class="add-btn" onclick="openAddInventory()"><i class="ti ti-plus"></i> Add</button>
+    </div>
+    <div id="low-stock-alert"></div>
+    <div id="inventory-list"></div>
+  </div>
+
+  <!-- ═══ TAB: REPORTS ═══ -->
+  <div class="content" id="tab-reports">
+    <div class="sec-title">Sales Reports</div>
+    <div class="stats-grid" id="report-stats"></div>
+    <div class="sub-title">Revenue this week</div>
+    <div class="chart-box"><canvas id="revenue-chart"></canvas></div>
+    <div class="sub-title">Top selling items</div>
+    <div class="chart-box"><canvas id="items-chart"></canvas></div>
+    <div class="sub-title">Order status breakdown</div>
+    <div class="chart-box"><canvas id="status-chart"></canvas></div>
+  </div>
+
+  <!-- ═══ TAB: FEEDBACK ═══ -->
+  <div class="content" id="tab-feedback">
+    <div class="sec-title">Customer Feedback</div>
+    <div class="card" style="margin-bottom:14px;">
+      <div class="form-group">
+        <label>Customer name</label>
+        <input id="fb-name" placeholder="e.g. Rahul Sharma" />
+      </div>
+      <div class="form-group">
+        <label>Your rating</label>
+        <div class="stars" id="star-rating">
+          <span class="star" onclick="setRating(1)">★</span>
+          <span class="star" onclick="setRating(2)">★</span>
+          <span class="star" onclick="setRating(3)">★</span>
+          <span class="star" onclick="setRating(4)">★</span>
+          <span class="star" onclick="setRating(5)">★</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Comments</label>
+        <textarea id="fb-comment" placeholder="Tell us about your experience..."></textarea>
+      </div>
+      <button class="full-btn btn-red" onclick="submitFeedback()" style="margin-bottom:0"><i class="ti ti-send"></i> Submit</button>
+    </div>
+    <div class="sub-title">All Reviews</div>
+    <div id="feedback-list"></div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="nav" id="main-nav">
+    <button class="nav-btn active" onclick="showTab('dashboard')"><i class="ti ti-layout-dashboard"></i>Home</button>
+    <button class="nav-btn" onclick="showTab('menu')"><i class="ti ti-book"></i>Menu</button>
+    <button class="nav-btn" onclick="showTab('orders')"><i class="ti ti-clipboard-list"></i>Orders</button>
+    <button class="nav-btn" onclick="showTab('tables')"><i class="ti ti-armchair"></i>Tables</button>
+    <button class="nav-btn" onclick="showTab('billing')"><i class="ti ti-receipt"></i>Bill</button>
+    <button class="nav-btn" onclick="showTab('staff')"><i class="ti ti-users"></i>Staff</button>
+    <button class="nav-btn" onclick="showTab('inventory')"><i class="ti ti-box"></i>Stock</button>
+    <button class="nav-btn" onclick="showTab('reports')"><i class="ti ti-chart-bar"></i>Reports</button>
+    <button class="nav-btn" onclick="showTab('feedback')"><i class="ti ti-star"></i>Reviews</button>
+  </div>
+
+  <!-- ════ MODALS ════ -->
+
+  <!-- Add/Edit Menu Item -->
+  <div class="modal-bg" id="item-modal">
+    <div class="modal">
+      <h2 id="item-modal-title">Add menu item</h2>
+      <div class="form-group"><label>Item name</label><input id="f-name" placeholder="e.g. Paneer Butter Masala" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Price (₹)</label><input id="f-price" type="number" placeholder="180" /></div>
+        <div class="form-group"><label>Category</label>
+          <select id="f-cat">
+            <option>Starters</option><option>Main Course</option><option>Breads</option>
+            <option>Rice & Biryani</option><option>Desserts</option><option>Drinks</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('item-modal')">Cancel</button>
+        <button class="btn-primary" onclick="saveItem()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Order -->
+  <div class="modal-bg" id="order-modal">
+    <div class="modal">
+      <h2>New Order</h2>
+      <div class="form-group"><label>Table number</label><input id="o-table" placeholder="e.g. T3" /></div>
+      <div class="form-group"><label>Customer name (optional)</label><input id="o-customer" placeholder="e.g. Priya" /></div>
+      <div class="form-group"><label>Select items</label>
+        <div class="order-item-picker" id="order-item-list"></div>
+      </div>
+      <div style="font-size:13px;color:#666;margin-top:6px;">Total: <span id="o-total" style="font-weight:700;color:#1a1a1a;">₹0</span></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('order-modal')">Cancel</button>
+        <button class="btn-primary" onclick="placeOrder()">Place order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Booking -->
+  <div class="modal-bg" id="booking-modal">
+    <div class="modal">
+      <h2>Reserve a Table</h2>
+      <div class="form-group"><label>Customer name</label><input id="b-name" placeholder="e.g. Amit Joshi" /></div>
+      <div class="form-group"><label>Phone</label><input id="b-phone" placeholder="e.g. 9876543210" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Table</label>
+          <select id="b-table"></select>
+        </div>
+        <div class="form-group"><label>Guests</label><input id="b-guests" type="number" placeholder="2" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date</label><input id="b-date" type="date" /></div>
+        <div class="form-group"><label>Time</label><input id="b-time" type="time" /></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('booking-modal')">Cancel</button>
+        <button class="btn-primary" onclick="saveBooking()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Staff -->
+  <div class="modal-bg" id="staff-modal">
+    <div class="modal">
+      <h2 id="staff-modal-title">Add staff member</h2>
+      <div class="form-group"><label>Full name</label><input id="s-name" placeholder="e.g. Ravi Kumar" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Role</label>
+          <select id="s-role">
+            <option>Waiter</option><option>Chef</option><option>Manager</option>
+            <option>Cashier</option><option>Cleaner</option><option>Security</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Shift</label>
+          <select id="s-shift"><option>Morning</option><option>Evening</option><option>Night</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Phone</label><input id="s-phone" placeholder="9876543210" /></div>
+      <div class="form-group"><label>Salary (₹/month)</label><input id="s-salary" type="number" placeholder="15000" /></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('staff-modal')">Cancel</button>
+        <button class="btn-primary" onclick="saveStaff()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Inventory -->
+  <div class="modal-bg" id="inv-modal">
+    <div class="modal">
+      <h2 id="inv-modal-title">Add inventory item</h2>
+      <div class="form-group"><label>Item name</label><input id="i-name" placeholder="e.g. Tomatoes" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Quantity</label><input id="i-qty" type="number" placeholder="50" /></div>
+        <div class="form-group"><label>Unit</label>
+          <select id="i-unit"><option>kg</option><option>litre</option><option>pieces</option><option>packets</option><option>dozen</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Low stock alert below</label><input id="i-low" type="number" placeholder="10" /></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('inv-modal')">Cancel</button>
+        <button class="btn-primary" onclick="saveInventory()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print area -->
+  <div id="print-area"></div>
+
+</div><!-- /.main-app -->
+
+<script>
+/* ══════════════════════════════════════
+   SPICE GARDEN PRO — JAVASCRIPT
+   File: spice_garden_pro.js
+   Link this at the bottom of your HTML <body>
+   MUST load AFTER chart.js CDN script
+══════════════════════════════════════ */
+
+/* ══════════════════════════════════════
+   DATA
+══════════════════════════════════════ */
+let menuItems = [
+  {id:1,  name:'Veg Samosa',          price:60,  cat:'Starters'},
+  {id:2,  name:'Paneer Tikka',         price:180, cat:'Starters'},
+  {id:3,  name:'Hara Bhara Kabab',     price:120, cat:'Starters'},
+  {id:4,  name:'Dal Makhani',          price:160, cat:'Main Course'},
+  {id:5,  name:'Paneer Butter Masala', price:200, cat:'Main Course'},
+  {id:6,  name:'Mix Veg Curry',        price:150, cat:'Main Course'},
+  {id:7,  name:'Shahi Paneer',         price:210, cat:'Main Course'},
+  {id:8,  name:'Garlic Naan',          price:40,  cat:'Breads'},
+  {id:9,  name:'Tandoori Roti',        price:25,  cat:'Breads'},
+  {id:10, name:'Mango Lassi',          price:80,  cat:'Drinks'},
+  {id:11, name:'Masala Chaas',         price:50,  cat:'Drinks'},
+  {id:12, name:'Fresh Lime Soda',      price:60,  cat:'Drinks'},
+  {id:13, name:'Gulab Jamun',          price:70,  cat:'Desserts'},
+  {id:14, name:'Kheer',                price:80,  cat:'Desserts'},
+  {id:15, name:'Veg Biryani',          price:150, cat:'Rice & Biryani'},
+  {id:16, name:'Jeera Rice',           price:100, cat:'Rice & Biryani'},
+];
+
+let orders = [
+  {id:'ORD-001', table:'T2', customer:'Rahul', items:[{name:'Paneer Butter Masala',price:200},{name:'Garlic Naan',price:40}],   status:'delivered', time:'12:30 PM'},
+  {id:'ORD-002', table:'T5', customer:'Priya', items:[{name:'Veg Samosa',price:60},           {name:'Mango Lassi',price:80}],   status:'ready',     time:'12:45 PM'},
+  {id:'ORD-003', table:'T1', customer:'Amit',  items:[{name:'Dal Makhani',price:160},          {name:'Tandoori Roti',price:25}], status:'pending',   time:'1:00 PM'},
+  {id:'ORD-004', table:'T3', customer:'Sneha', items:[{name:'Paneer Tikka',price:180},          {name:'Veg Biryani',price:150}],  status:'preparing', time:'1:15 PM'},
+];
+
+let tables = [
+  {id:'T1', capacity:2, status:'occupied'},
+  {id:'T2', capacity:4, status:'available'},
+  {id:'T3', capacity:4, status:'occupied'},
+  {id:'T4', capacity:6, status:'reserved'},
+  {id:'T5', capacity:2, status:'occupied'},
+  {id:'T6', capacity:8, status:'available'},
+  {id:'T7', capacity:4, status:'available'},
+  {id:'T8', capacity:2, status:'reserved'},
+  {id:'T9', capacity:6, status:'available'},
+];
+
+let reservations = [
+  {id:1, name:'Gupta Family',  phone:'9876543210', table:'T4', guests:5, date:'2026-05-17', time:'19:00', status:'confirmed'},
+  {id:2, name:'Sharma Wedding',phone:'9123456780', table:'T8', guests:2, date:'2026-05-17', time:'20:00', status:'confirmed'},
+];
+
+let staffList = [
+  {id:1, name:'Ravi Kumar',  role:'Waiter',  shift:'Morning', phone:'9876543210', salary:14000},
+  {id:2, name:'Sunita Devi', role:'Chef',    shift:'Morning', phone:'9765432101', salary:22000},
+  {id:3, name:'Mohan Lal',   role:'Cashier', shift:'Evening', phone:'9654321012', salary:16000},
+  {id:4, name:'Pooja Singh', role:'Manager', shift:'Morning', phone:'9543210123', salary:30000},
+];
+
+let inventory = [
+  {id:1, name:'Tomatoes',    qty:8,  unit:'kg',    low:10},
+  {id:2, name:'Onions',      qty:25, unit:'kg',    low:10},
+  {id:3, name:'Paneer',      qty:5,  unit:'kg',    low:8},
+  {id:4, name:'Rice',        qty:40, unit:'kg',    low:15},
+  {id:5, name:'Cooking Oil', qty:12, unit:'litre', low:5},
+];
+
+let feedbacks = [
+  {id:1, name:'Vikram S.', rating:5, comment:'Amazing food and quick service!',         time:'Yesterday'},
+  {id:2, name:'Meena R.',  rating:4, comment:'Dal Makhani was superb. Will visit again.',time:'2 days ago'},
+];
+
+/* ── Counters ── */
+let nextOrderId = 5;
+let nextItemId  = 17;
+let nextStaffId = 5;
+let nextInvId   = 6;
+let nextResId   = 3;
+let nextFbId    = 3;
+
+/* ── State ── */
+let editingItem   = null;
+let editingStaff  = null;
+let editingInv    = null;
+let selectedCat   = 'All';
+let orderSel      = {};
+let currentRating = 0;
+let revenueChart  = null;
+let itemsChart    = null;
+let statusChart   = null;
+
+
+/* ══════════════════════════════════════
+   AUTH — LOGIN / LOGOUT
+══════════════════════════════════════ */
+const USERS = [
+  {
+    username: 'admin',
+    password: 'admin123',
+    role: 'Admin',
+    initials: 'AD',
+    tabs: ['dashboard','menu','orders','tables','billing','staff','inventory','reports','feedback']
+  },
+  {
+    username: 'manager',
+    password: 'mgr456',
+    role: 'Manager',
+    initials: 'MG',
+    tabs: ['dashboard','menu','orders','tables','billing','inventory','reports','feedback']
+  },
+  {
+    username: 'waiter',
+    password: 'waiter789',
+    role: 'Waiter',
+    initials: 'WT',
+    tabs: ['dashboard','orders','tables','feedback']
+  },
+];
+
+let currentUser = null;
+
+function doLogin() {
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err  = document.getElementById('login-error');
+  err.textContent = '';
+
+  if (!user || !pass) {
+    err.textContent = 'Please enter username and password.';
+    return;
+  }
+
+  const found = USERS.find(u => u.username === user && u.password === pass);
+  if (!found) {
+    err.textContent = '❌ Wrong username or password.';
+    return;
+  }
+
+  currentUser = found;
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('main-app').style.display = '';
+
+  // Update header
+  document.getElementById('user-avatar').textContent         = found.initials;
+  document.getElementById('header-role-label').textContent   = `Logged in as ${found.role}`;
+
+  // Show only allowed tabs in nav
+  const allTabs = ['dashboard','menu','orders','tables','billing','staff','inventory','reports','feedback'];
+  document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+    btn.style.display = found.tabs.includes(allTabs[i]) ? '' : 'none';
+  });
+
+  showTab(found.tabs[0]);
+}
+
+function doLogout() {
+  if (!confirm('Logout from Spice Garden Pro?')) return;
+  currentUser = null;
+  document.getElementById('login-user').value        = '';
+  document.getElementById('login-pass').value        = '';
+  document.getElementById('login-error').textContent = '';
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('main-app').style.display  = 'none';
+}
+
+function quickFill(user, pass) {
+  document.getElementById('login-user').value        = user;
+  document.getElementById('login-pass').value        = pass;
+  document.getElementById('login-error').textContent = '';
+}
+
+function togglePw() {
+  const inp  = document.getElementById('login-pass');
+  const icon = document.getElementById('pw-icon');
+  const show = inp.type === 'password';
+  inp.type       = show ? 'text' : 'password';
+  icon.className = show ? 'ti ti-eye-off' : 'ti ti-eye';
+}
+
+// Enter key support on login form
+document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('login-user').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+
+/* ══════════════════════════════════════
+   TAB SWITCHING
+══════════════════════════════════════ */
+function showTab(tab) {
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+
+  const tabs = ['dashboard','menu','orders','tables','billing','staff','inventory','reports','feedback'];
+  const idx  = tabs.indexOf(tab);
+  if (idx >= 0) document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+
+  const renders = {
+    dashboard : renderDashboard,
+    menu      : renderMenu,
+    orders    : renderOrders,
+    tables    : renderTables,
+    billing   : renderBillingTab,
+    staff     : renderStaff,
+    inventory : renderInventory,
+    reports   : renderReports,
+    feedback  : renderFeedback,
+  };
+  if (renders[tab]) renders[tab]();
+}
+
+
+/* ══════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════ */
+function renderDashboard() {
+  const pending  = orders.filter(o => o.status === 'pending').length;
+  const preparing= orders.filter(o => o.status === 'preparing').length;
+  const revenue  = orders
+    .filter(o => o.status === 'delivered')
+    .reduce((s, o) => s + o.items.reduce((a, i) => a + i.price, 0), 0);
+  const avail    = tables.filter(t => t.status === 'available').length;
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card"><div class="stat-num">₹${revenue}</div><div class="stat-label">Today's Revenue</div></div>
+    <div class="stat-card"><div class="stat-num">${orders.length}</div><div class="stat-label">Total Orders</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#E24B4A">${pending}</div><div class="stat-label">Pending</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#27AE60">${avail}</div><div class="stat-label">Tables Free</div></div>
+  `;
+
+  const recent = [...orders].reverse().slice(0, 3);
+  document.getElementById('recent-orders').innerHTML = recent.map(o => {
+    const total = o.items.reduce((s, i) => s + i.price, 0);
+    return `<div class="card">
+      <div class="card-header">
+        <span class="card-title">${o.id} · Table ${o.table}</span>
+        <span class="badge badge-${o.status}">${o.status}</span>
+      </div>
+      <div class="card-sub">${o.customer || 'Guest'} · ${o.items.map(i => i.name).join(', ')}</div>
+      <div class="card-footer">
+        <span style="font-size:14px;font-weight:700">₹${total}</span>
+        <span style="font-size:11px;color:#aaa">${o.time}</span>
+      </div>
+    </div>`;
+  }).join('') || '<div class="no-items">No orders yet</div>';
+
+  updateBadge();
+}
+
+
+/* ══════════════════════════════════════
+   MENU
+══════════════════════════════════════ */
+function renderMenu() {
+  const cats = ['All', ...new Set(menuItems.map(i => i.cat))];
+  document.getElementById('cat-filter').innerHTML = cats
+    .map(c => `<span class="cat-tag ${c === selectedCat ? 'active' : ''}" onclick="filterCat('${c}')">${c}</span>`)
+    .join('');
+
+  const filtered = selectedCat === 'All' ? menuItems : menuItems.filter(i => i.cat === selectedCat);
+  document.getElementById('menu-list').innerHTML = filtered.length
+    ? filtered.map(item => `
+        <div class="menu-card">
+          <div class="info">
+            <div class="mname">${item.name}</div>
+            <div class="mcat">${item.cat}</div>
+          </div>
+          <span class="mprice">₹${item.price}</span>
+          <button class="icon-btn"        onclick="editItem(${item.id})"><i class="ti ti-edit"></i></button>
+          <button class="icon-btn danger" onclick="deleteItem(${item.id})"><i class="ti ti-trash"></i></button>
+        </div>`).join('')
+    : '<div class="no-items">No items</div>';
+}
+
+function filterCat(c) { selectedCat = c; renderMenu(); }
+
+function openAddItem() {
+  editingItem = null;
+  document.getElementById('item-modal-title').textContent = 'Add menu item';
+  ['f-name','f-price'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-cat').value = 'Starters';
+  openModal('item-modal');
+}
+
+function editItem(id) {
+  editingItem = menuItems.find(i => i.id === id);
+  if (!editingItem) return;
+  document.getElementById('item-modal-title').textContent = 'Edit menu item';
+  document.getElementById('f-name').value  = editingItem.name;
+  document.getElementById('f-price').value = editingItem.price;
+  document.getElementById('f-cat').value   = editingItem.cat;
+  openModal('item-modal');
+}
+
+function saveItem() {
+  const name  = document.getElementById('f-name').value.trim();
+  const price = parseInt(document.getElementById('f-price').value);
+  const cat   = document.getElementById('f-cat').value;
+  if (!name || !price) return alert('Fill all fields');
+  if (editingItem) {
+    editingItem.name  = name;
+    editingItem.price = price;
+    editingItem.cat   = cat;
+  } else {
+    menuItems.push({ id: nextItemId++, name, price, cat });
+  }
+  closeModal('item-modal');
+  renderMenu();
+}
+
+function deleteItem(id) {
+  if (!confirm('Delete item?')) return;
+  menuItems = menuItems.filter(i => i.id !== id);
+  renderMenu();
+}
+
+
+/* ══════════════════════════════════════
+   ORDERS
+══════════════════════════════════════ */
+function renderOrders() {
+  const statusOrder = { pending:0, preparing:1, ready:2, delivered:3 };
+  const sorted = [...orders].sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
+
+  document.getElementById('orders-list').innerHTML = sorted.map(o => {
+    const total   = o.items.reduce((s, i) => s + i.price, 0);
+    const nextMap = { pending:'Preparing', preparing:'Ready', ready:'Delivered' };
+    const next    = nextMap[o.status];
+    return `<div class="card">
+      <div class="card-header">
+        <span class="card-title">${o.id} · Table ${o.table}</span>
+        <span class="badge badge-${o.status}">${o.status}</span>
+      </div>
+      <div class="card-sub">${o.customer || 'Guest'} · ${o.time}</div>
+      <div style="font-size:12px;color:#777;margin-bottom:8px">${o.items.map(i => i.name).join(', ')}</div>
+      <div class="card-footer">
+        <span style="font-size:14px;font-weight:700">₹${total}</span>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn success" onclick="printBillForOrder('${o.id}')"><i class="ti ti-printer"></i></button>
+          ${next
+            ? `<button class="status-btn" onclick="advanceOrder('${o.id}','${next.toLowerCase()}')">${next} →</button>`
+            : '<span style="font-size:11px;color:#aaa">Done</span>'
+          }
+        </div>
+      </div>
+    </div>`;
+  }).join('') || '<div class="no-items">No orders yet</div>';
+
+  updateBadge();
+}
+
+function advanceOrder(id, s) {
+  const o = orders.find(o => o.id === id);
+  if (o) o.status = s;
+  renderOrders();
+}
+
+function openNewOrder() {
+  orderSel = {};
+  document.getElementById('o-table').value    = '';
+  document.getElementById('o-customer').value = '';
+  document.getElementById('order-item-list').innerHTML = menuItems.map(item => `
+    <div class="picker-row">
+      <div>
+        <div class="picker-name">${item.name}</div>
+        <div class="picker-price">₹${item.price}</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty(${item.id},${item.price},'${item.name}',-1)">−</button>
+        <span class="qty-num" id="qty-${item.id}">0</span>
+        <button class="qty-btn" onclick="changeQty(${item.id},${item.price},'${item.name}',1)">+</button>
+      </div>
+    </div>`).join('');
+  updateOrderTotal();
+  openModal('order-modal');
+}
+
+function changeQty(id, price, name, delta) {
+  if (!orderSel[id]) orderSel[id] = { qty: 0, price, name };
+  orderSel[id].qty = Math.max(0, orderSel[id].qty + delta);
+  document.getElementById('qty-' + id).textContent = orderSel[id].qty;
+  updateOrderTotal();
+}
+
+function updateOrderTotal() {
+  const total = Object.values(orderSel).reduce((s, i) => s + i.qty * i.price, 0);
+  document.getElementById('o-total').textContent = '₹' + total;
+}
+
+function placeOrder() {
+  const table    = document.getElementById('o-table').value.trim();
+  const customer = document.getElementById('o-customer').value.trim() || 'Guest';
+  const items    = Object.values(orderSel)
+    .filter(i => i.qty > 0)
+    .flatMap(i => Array(i.qty).fill({ name: i.name, price: i.price }));
+
+  if (!table)        return alert('Enter table number');
+  if (!items.length) return alert('Select at least one item');
+
+  const now  = new Date();
+  const time = now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+  const id   = 'ORD-' + String(nextOrderId).padStart(3, '0');
+  orders.push({ id, table, customer, items, status: 'pending', time });
+  nextOrderId++;
+  closeModal('order-modal');
+  renderOrders();
+}
+
+
+/* ══════════════════════════════════════
+   TABLES & BOOKINGS
+══════════════════════════════════════ */
+function renderTables() {
+  document.getElementById('table-grid').innerHTML = tables.map(t => `
+    <div class="table-cell ${t.status}" onclick="toggleTable('${t.id}')">
+      <div class="tnum">${t.id}</div>
+      <div class="tcap">${t.capacity} seats</div>
+      <div style="margin-top:4px"><span class="badge badge-${t.status}">${t.status}</span></div>
+    </div>`).join('');
+
+  document.getElementById('reservations-list').innerHTML = reservations.map(r => `
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">${r.name}</span>
+        <span class="badge badge-${r.status}">${r.status}</span>
+      </div>
+      <div class="card-sub">Table ${r.table} · ${r.guests} guests · ${r.date} at ${r.time}</div>
+      <div class="card-footer">
+        <span style="font-size:12px;color:#888"><i class="ti ti-phone"></i> ${r.phone}</span>
+        <button class="icon-btn danger" onclick="cancelReservation(${r.id})"><i class="ti ti-x"></i></button>
+      </div>
+    </div>`).join('') || '<div class="no-items">No reservations</div>';
+}
+
+function toggleTable(id) {
+  const t = tables.find(t => t.id === id);
+  if (!t) return;
+  const cycle = { available:'occupied', occupied:'available', reserved:'available' };
+  t.status = cycle[t.status] || 'available';
+  renderTables();
+}
+
+function openBooking() {
+  const avail = tables.filter(t => t.status === 'available');
+  document.getElementById('b-table').innerHTML = avail
+    .map(t => `<option value="${t.id}">${t.id} (${t.capacity} seats)</option>`).join('');
+  document.getElementById('b-date').value = new Date().toISOString().split('T')[0];
+  ['b-name','b-phone','b-guests'].forEach(id => document.getElementById(id).value = '');
+  openModal('booking-modal');
+}
+
+function saveBooking() {
+  const name   = document.getElementById('b-name').value.trim();
+  const phone  = document.getElementById('b-phone').value.trim();
+  const table  = document.getElementById('b-table').value;
+  const guests = document.getElementById('b-guests').value;
+  const date   = document.getElementById('b-date').value;
+  const time   = document.getElementById('b-time').value;
+  if (!name || !phone || !table || !guests || !date || !time) return alert('Fill all fields');
+  reservations.push({ id: nextResId++, name, phone, table, guests, date, time, status: 'confirmed' });
+  const t = tables.find(t => t.id === table);
+  if (t) t.status = 'reserved';
+  closeModal('booking-modal');
+  renderTables();
+}
+
+function cancelReservation(id) {
+  const r = reservations.find(r => r.id === id);
+  if (r) { const t = tables.find(t => t.id === r.table); if (t) t.status = 'available'; }
+  reservations = reservations.filter(r => r.id !== id);
+  renderTables();
+}
+
+
+/* ══════════════════════════════════════
+   BILLING
+══════════════════════════════════════ */
+function renderBillingTab() {
+  const sel = document.getElementById('bill-order-select');
+  sel.innerHTML = '<option value="">-- Choose an order --</option>' +
+    orders.map(o => `<option value="${o.id}">${o.id} · Table ${o.table} · ${o.customer || 'Guest'}</option>`).join('');
+  renderBill();
+}
+
+function renderBill() {
+  const id = document.getElementById('bill-order-select').value;
+  const el = document.getElementById('bill-preview');
+  if (!id) { el.innerHTML = ''; return; }
+  const o = orders.find(o => o.id === id);
+  if (!o) { el.innerHTML = ''; return; }
+
+  const subtotal = o.items.reduce((s, i) => s + i.price, 0);
+  const tax      = Math.round(subtotal * 0.05);
+  const gst      = Math.round(subtotal * 0.05);
+  const total    = subtotal + tax + gst;
+
+  const itemMap = {};
+  o.items.forEach(i => {
+    if (!itemMap[i.name]) itemMap[i.name] = { price: i.price, qty: 0 };
+    itemMap[i.name].qty++;
+  });
+
+  el.innerHTML = `
+    <div class="bill-section">
+      <div style="text-align:center;margin-bottom:12px">
+        <div style="font-size:18px;font-weight:700;color:#C0392B">🍽️ Spice Garden Pro</div>
+        <div style="font-size:12px;color:#888">Tax Invoice</div>
+        <div style="font-size:12px;color:#888;margin-top:4px">${o.id} · Table ${o.table} · ${o.time}</div>
+        <div style="font-size:12px;color:#888">Customer: ${o.customer || 'Guest'}</div>
+      </div>
+      <div style="border-top:1px dashed #ddd;margin:10px 0;padding-top:10px">
+        ${Object.entries(itemMap).map(([name, {price, qty}]) =>
+          `<div class="bill-row"><span>${name} × ${qty}</span><span>₹${price * qty}</span></div>`
+        ).join('')}
+      </div>
+      <div class="bill-row tax"><span>Subtotal</span><span>₹${subtotal}</span></div>
+      <div class="bill-row tax"><span>SGST (5%)</span><span>₹${tax}</span></div>
+      <div class="bill-row tax"><span>CGST (5%)</span><span>₹${gst}</span></div>
+      <div class="bill-row total"><span>TOTAL</span><span>₹${total}</span></div>
+      <div style="text-align:center;font-size:12px;color:#aaa;margin-top:12px">Thank you for dining with us! 🙏</div>
+    </div>
+    <button class="full-btn btn-red"     onclick="printBillForOrder('${o.id}')"><i class="ti ti-printer"></i> Print Bill</button>
+    <button class="full-btn btn-outline" onclick="downloadBill('${o.id}')"><i class="ti ti-download"></i> Download</button>
+  `;
+}
+
+function printBillForOrder(id) {
+  const o = orders.find(o => o.id === id);
+  if (!o) return;
+  const subtotal = o.items.reduce((s, i) => s + i.price, 0);
+  const tax = Math.round(subtotal * 0.05);
+  const gst = Math.round(subtotal * 0.05);
+  const total = subtotal + tax + gst;
+  const itemMap = {};
+  o.items.forEach(i => {
+    if (!itemMap[i.name]) itemMap[i.name] = { price: i.price, qty: 0 };
+    itemMap[i.name].qty++;
+  });
+  document.getElementById('print-area').innerHTML = `
+    <div style="font-family:sans-serif;max-width:300px;margin:0 auto;text-align:center">
+      <h2 style="color:#C0392B">Spice Garden Pro</h2>
+      <p style="font-size:12px;color:#888">Tax Invoice</p>
+      <p style="font-size:12px">${o.id} · Table ${o.table} · ${o.time}</p>
+      <p style="font-size:12px">Customer: ${o.customer || 'Guest'}</p>
+      <hr style="border:1px dashed #ddd;margin:10px 0">
+      ${Object.entries(itemMap).map(([name, {price, qty}]) =>
+        `<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0">
+           <span>${name} ×${qty}</span><span>₹${price * qty}</span>
+         </div>`
+      ).join('')}
+      <hr style="border:1px dashed #ddd;margin:10px 0">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#888"><span>Subtotal</span><span>₹${subtotal}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#888"><span>SGST+CGST</span><span>₹${tax + gst}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-top:8px"><span>TOTAL</span><span>₹${total}</span></div>
+      <p style="font-size:12px;color:#aaa;margin-top:12px">Thank you! Visit again 🙏</p>
+    </div>`;
+  window.print();
+}
+
+function downloadBill(id) {
+  const o = orders.find(o => o.id === id);
+  if (!o) return;
+  const subtotal = o.items.reduce((s, i) => s + i.price, 0);
+  const tax = Math.round(subtotal * 0.05);
+  const gst = Math.round(subtotal * 0.05);
+  const total = subtotal + tax + gst;
+  const itemMap = {};
+  o.items.forEach(i => {
+    if (!itemMap[i.name]) itemMap[i.name] = { price: i.price, qty: 0 };
+    itemMap[i.name].qty++;
+  });
+  let txt = `SPICE GARDEN PRO - TAX INVOICE\n${'='.repeat(34)}\n${o.id} | Table ${o.table} | ${o.time}\nCustomer: ${o.customer || 'Guest'}\n${'-'.repeat(34)}\n`;
+  Object.entries(itemMap).forEach(([name, {price, qty}]) => {
+    txt += `${name.padEnd(22)} x${qty}  ₹${price * qty}\n`;
+  });
+  txt += `${'-'.repeat(34)}\n${'Subtotal'.padEnd(26)}₹${subtotal}\n${'SGST (5%)'.padEnd(26)}₹${tax}\n${'CGST (5%)'.padEnd(26)}₹${gst}\n${'='.repeat(34)}\n${'TOTAL'.padEnd(26)}₹${total}\n${'='.repeat(34)}\nThank you for dining with us!`;
+  const blob = new Blob([txt], { type: 'text/plain' });
+  const a    = document.createElement('a');
+  a.href     = URL.createObjectURL(blob);
+  a.download = `${o.id}-bill.txt`;
+  a.click();
+}
+
+
+/* ══════════════════════════════════════
+   STAFF
+══════════════════════════════════════ */
+function renderStaff() {
+  const roleColors = {
+    Waiter:'#3498DB', Chef:'#E67E22', Manager:'#8E44AD',
+    Cashier:'#27AE60', Cleaner:'#95A5A6', Security:'#E74C3C'
+  };
+  document.getElementById('staff-list').innerHTML = staffList.map(s => `
+    <div class="staff-card">
+      <div class="avatar" style="background:${roleColors[s.role] || '#888'}22;color:${roleColors[s.role] || '#888'}">
+        ${s.name.split(' ').map(n => n[0]).join('')}
+      </div>
+      <div class="staff-info">
+        <div class="staff-name">${s.name}</div>
+        <div class="staff-role">${s.role} · ${s.shift} shift</div>
+        <div style="font-size:11px;color:#aaa;margin-top:1px">
+          <i class="ti ti-phone" style="font-size:12px"></i> ${s.phone} · ₹${s.salary.toLocaleString()}/mo
+        </div>
+      </div>
+      <div>
+        <button class="icon-btn"        onclick="editStaff(${s.id})"><i class="ti ti-edit"></i></button>
+        <button class="icon-btn danger" onclick="deleteStaff(${s.id})"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`).join('') || '<div class="no-items">No staff added</div>';
+}
+
+function openAddStaff() {
+  editingStaff = null;
+  document.getElementById('staff-modal-title').textContent = 'Add staff member';
+  ['s-name','s-phone','s-salary'].forEach(id => document.getElementById(id).value = '');
+  openModal('staff-modal');
+}
+
+function editStaff(id) {
+  editingStaff = staffList.find(s => s.id === id);
+  if (!editingStaff) return;
+  document.getElementById('staff-modal-title').textContent = 'Edit staff';
+  document.getElementById('s-name').value   = editingStaff.name;
+  document.getElementById('s-role').value   = editingStaff.role;
+  document.getElementById('s-shift').value  = editingStaff.shift;
+  document.getElementById('s-phone').value  = editingStaff.phone;
+  document.getElementById('s-salary').value = editingStaff.salary;
+  openModal('staff-modal');
+}
+
+function saveStaff() {
+  const name   = document.getElementById('s-name').value.trim();
+  const role   = document.getElementById('s-role').value;
+  const shift  = document.getElementById('s-shift').value;
+  const phone  = document.getElementById('s-phone').value.trim();
+  const salary = parseInt(document.getElementById('s-salary').value);
+  if (!name || !phone || !salary) return alert('Fill all fields');
+  if (editingStaff) {
+    Object.assign(editingStaff, { name, role, shift, phone, salary });
+  } else {
+    staffList.push({ id: nextStaffId++, name, role, shift, phone, salary });
+  }
+  closeModal('staff-modal');
+  renderStaff();
+}
+
+function deleteStaff(id) {
+  if (!confirm('Remove staff?')) return;
+  staffList = staffList.filter(s => s.id !== id);
+  renderStaff();
+}
+
+
+/* ══════════════════════════════════════
+   INVENTORY
+══════════════════════════════════════ */
+function renderInventory() {
+  const low = inventory.filter(i => i.qty < i.low);
+  document.getElementById('low-stock-alert').innerHTML = low.length
+    ? `<div style="background:#FDECEA;border:1px solid #F5C6C6;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#8B0000">
+        <strong>⚠️ Low Stock Alert:</strong> ${low.map(i => i.name).join(', ')}
+       </div>` : '';
+
+  document.getElementById('inventory-list').innerHTML = inventory.map(inv => {
+    const pct   = Math.min(100, Math.round((inv.qty / Math.max(inv.low * 2, 1)) * 100));
+    const isLow = inv.qty < inv.low;
+    return `<div class="inv-card ${isLow ? 'low-stock' : 'ok-stock'}">
+      <div class="inv-info">
+        <div class="iname">${inv.name}</div>
+        <div class="iunit">Min: ${inv.low} ${inv.unit}</div>
+        <div class="prog-bar" style="width:120px">
+          <div class="prog-fill" style="width:${pct}%;background:${isLow ? '#E24B4A' : '#27AE60'}"></div>
+        </div>
+      </div>
+      <div class="inv-qty">
+        <div class="iqty">${inv.qty}</div>
+        <div class="istat"><span class="badge badge-${isLow ? 'low' : 'ok'}">${inv.unit}</span></div>
+        <div style="display:flex;gap:4px;margin-top:6px">
+          <button class="icon-btn success" onclick="restockItem(${inv.id})" style="padding:3px 7px"><i class="ti ti-plus"></i></button>
+          <button class="icon-btn"         onclick="editInv(${inv.id})"     style="padding:3px 7px"><i class="ti ti-edit"></i></button>
+          <button class="icon-btn danger"  onclick="deleteInv(${inv.id})"   style="padding:3px 7px"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('') || '<div class="no-items">No inventory items</div>';
+}
+
+function restockItem(id) {
+  const inv = inventory.find(i => i.id === id);
+  if (!inv) return;
+  const add = parseInt(prompt(`Add stock for ${inv.name} (current: ${inv.qty} ${inv.unit}):`) || 0);
+  if (add > 0) { inv.qty += add; renderInventory(); }
+}
+
+function openAddInventory() {
+  editingInv = null;
+  document.getElementById('inv-modal-title').textContent = 'Add inventory item';
+  ['i-name','i-qty','i-low'].forEach(id => document.getElementById(id).value = '');
+  openModal('inv-modal');
+}
+
+function editInv(id) {
+  editingInv = inventory.find(i => i.id === id);
+  if (!editingInv) return;
+  document.getElementById('inv-modal-title').textContent = 'Edit item';
+  document.getElementById('i-name').value = editingInv.name;
+  document.getElementById('i-qty').value  = editingInv.qty;
+  document.getElementById('i-unit').value = editingInv.unit;
+  document.getElementById('i-low').value  = editingInv.low;
+  openModal('inv-modal');
+}
+
+function saveInventory() {
+  const name = document.getElementById('i-name').value.trim();
+  const qty  = parseInt(document.getElementById('i-qty').value);
+  const unit = document.getElementById('i-unit').value;
+  const low  = parseInt(document.getElementById('i-low').value);
+  if (!name || isNaN(qty) || isNaN(low)) return alert('Fill all fields');
+  if (editingInv) {
+    Object.assign(editingInv, { name, qty, unit, low });
+  } else {
+    inventory.push({ id: nextInvId++, name, qty, unit, low });
+  }
+  closeModal('inv-modal');
+  renderInventory();
+}
+
+function deleteInv(id) {
+  if (!confirm('Delete?')) return;
+  inventory = inventory.filter(i => i.id !== id);
+  renderInventory();
+}
+
+
+/* ══════════════════════════════════════
+   REPORTS
+══════════════════════════════════════ */
+function renderReports() {
+  const delivered = orders.filter(o => o.status === 'delivered');
+  const totalRev  = delivered.reduce((s, o) => s + o.items.reduce((a, i) => a + i.price, 0), 0);
+  const avgOrder  = delivered.length ? Math.round(totalRev / delivered.length) : 0;
+  const avgRating = feedbacks.length
+    ? (feedbacks.reduce((s, f) => s + f.rating, 0) / feedbacks.length).toFixed(1) : 0;
+
+  document.getElementById('report-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">₹${totalRev}</div><div class="stat-label">Total Revenue</div></div>
+    <div class="stat-card"><div class="stat-num">${orders.length}</div><div class="stat-label">Orders</div></div>
+    <div class="stat-card"><div class="stat-num">₹${avgOrder}</div><div class="stat-label">Avg Order Value</div></div>
+    <div class="stat-card"><div class="stat-num">${avgRating}★</div><div class="stat-label">Avg Rating</div></div>
+  `;
+
+  // Revenue bar chart
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const rev  = [1200, 1850, 1400, 2100, 1750, 2800, totalRev || 1950];
+  if (revenueChart) revenueChart.destroy();
+  revenueChart = new Chart(document.getElementById('revenue-chart'), {
+    type: 'bar',
+    data: {
+      labels: days,
+      datasets: [{ label:'Revenue (₹)', data: rev, backgroundColor:'#C0392B88', borderColor:'#C0392B', borderWidth:1, borderRadius:6 }]
+    },
+    options: { responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, ticks:{callback: v => '₹'+v}}} }
+  });
+
+  // Top items horizontal bar chart
+  const itemCount = {};
+  orders.forEach(o => o.items.forEach(i => { itemCount[i.name] = (itemCount[i.name] || 0) + 1; }));
+  const sorted = Object.entries(itemCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  if (itemsChart) itemsChart.destroy();
+  itemsChart = new Chart(document.getElementById('items-chart'), {
+    type: 'bar',
+    data: {
+      labels: sorted.map(s => s[0]),
+      datasets: [{ data: sorted.map(s => s[1]), backgroundColor:['#C0392B','#E67E22','#F1C40F','#27AE60','#3498DB'], borderRadius:6 }]
+    },
+    options: { responsive:true, indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true, ticks:{stepSize:1}}} }
+  });
+
+  // Status doughnut chart
+  const sCounts = { pending:0, preparing:0, ready:0, delivered:0 };
+  orders.forEach(o => sCounts[o.status]++);
+  if (statusChart) statusChart.destroy();
+  statusChart = new Chart(document.getElementById('status-chart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Pending','Preparing','Ready','Delivered'],
+      datasets: [{ data: Object.values(sCounts), backgroundColor:['#F39C12','#3498DB','#27AE60','#95A5A6'], borderWidth:0 }]
+    },
+    options: { responsive:true, plugins:{legend:{position:'bottom'}}, cutout:'65%' }
+  });
+}
+
+
+/* ══════════════════════════════════════
+   FEEDBACK
+══════════════════════════════════════ */
+function setRating(r) {
+  currentRating = r;
+  document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('active', i < r));
+}
+
+function submitFeedback() {
+  const name    = document.getElementById('fb-name').value.trim();
+  const comment = document.getElementById('fb-comment').value.trim();
+  if (!name || !currentRating) return alert('Enter your name and rating');
+  feedbacks.unshift({ id: nextFbId++, name, rating: currentRating, comment, time: 'Just now' });
+  document.getElementById('fb-name').value    = '';
+  document.getElementById('fb-comment').value = '';
+  currentRating = 0;
+  document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+  renderFeedback();
+}
+
+function renderFeedback() {
+  const avg = feedbacks.length
+    ? (feedbacks.reduce((s, f) => s + f.rating, 0) / feedbacks.length).toFixed(1) : 0;
+
+  document.getElementById('feedback-list').innerHTML =
+    `<div style="text-align:center;padding:10px 0 14px;border-bottom:1px solid #eee;margin-bottom:12px">
+      <div style="font-size:32px;font-weight:700;color:#1a1a1a">${avg}</div>
+      <div style="color:#F39C12;font-size:18px">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))}</div>
+      <div style="font-size:12px;color:#aaa">${feedbacks.length} reviews</div>
+    </div>` +
+    feedbacks.map(f => `
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">${f.name}</span>
+          <span style="color:#F39C12;font-size:14px">${'★'.repeat(f.rating)}${'☆'.repeat(5 - f.rating)}</span>
+        </div>
+        <div style="font-size:13px;color:#555;margin-bottom:4px">${f.comment || 'No comment'}</div>
+        <div style="font-size:11px;color:#aaa">${f.time}</div>
+      </div>`).join('') || '<div class="no-items">No reviews yet</div>';
+}
+
+
+/* ══════════════════════════════════════
+   UTILS
+══════════════════════════════════════ */
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function updateBadge() {
+  const pending = orders.filter(o => o.status === 'pending').length;
+  const badge   = document.getElementById('order-badge');
+  badge.textContent  = pending;
+  badge.style.display = pending > 0 ? 'inline' : 'none';
+}
+
+</script>
+</body>
+</html>
